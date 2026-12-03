@@ -30,7 +30,7 @@ Site institucional da ILYT (software sob medida para PMEs, Belo Horizonte/MG). A
 - Publicação: uma aplicação só no Coolify, domínios `ilyt.com.br` e `www.ilyt.com.br` (o nginx redireciona www para sem www). Até o lançamento: senha (Basic Auth) e variável de build `PUBLIC_NOINDEX=true` (noindex + robots bloqueado). No lançamento: tirar a senha, `PUBLIC_NOINDEX=false`, novo deploy, enviar o sitemap no Search Console.
 
 ## Texto (voz da marca)
-- Primeira pessoa do plural pelo verbo ("entendemos", "conectamos"), nunca "a gente". "Você" (não "te"). Chamada de contato: "Nos conte…" / "Fale com a ILYT". Sem jargão (ROI, SLA, B2B), sem metáfora, sem prometer vendas.
+- Primeira pessoa do plural pelo verbo ("entendemos", "conectamos"), nunca "a gente". Trata por "você"; "te" também pode ("como posso te ajudar?"). Chamada de contato: "Nos conte…" / "Fale com a ILYT". Sem jargão (ROI, SLA, B2B), sem metáfora, sem prometer vendas.
 - Exceções aprovadas: "Respondemos em até 24 horas" (hero) e o FAQ de preço/pagamento ficam como estão.
 - O site não tem formulário: contato é só WhatsApp.
 
