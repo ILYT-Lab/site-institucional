@@ -49,7 +49,7 @@ const year = new Date().getFullYear();
       <span>© {year} {site.name}.{site.cnpj && ` CNPJ ${site.cnpj}`}</span>
       <span>
         <a href="/politica-de-privacidade">Política de privacidade</a>
-        {site.analytics.gtmId && <> · <button type="button" class="linkish" data-consent-open>Preferências de cookies</button></>}
+        {(site.analytics.gtmId || site.analytics.clarityId) && <> · <button type="button" class="linkish" data-consent-open>Preferências de cookies</button></>}
       </span>
     </div>
   </div>

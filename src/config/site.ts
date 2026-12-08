@@ -19,11 +19,12 @@ export const site = {
     instagram: '',
     linkedin: '',
   },
-  // Medição e anúncios. Vazio = desligado. Com o GTM preenchido, o aviso de cookies passa a aparecer.
+  // Medição e anúncios. Vazio = desligado. Com o Clarity ou o GTM preenchido, o aviso de cookies passa a aparecer.
   analytics: {
-    umamiSrc: '', // ex.: https://analytics.ilyt.com.br/script.js
-    umamiWebsiteId: '',
-    gtmId: '', // ex.: GTM-XXXXXXX
+    umamiSrc: 'https://analytics.ilyt.com.br/script.js', // Umami no Coolify (sem cookies, sem aviso)
+    umamiWebsiteId: 'c42026b6-48da-45b4-9f97-3f8a55afcc78',
+    clarityId: 'zq042m3ats', // Microsoft Clarity (mapa de calor e gravações): só carrega depois do "Aceitar"
+    gtmId: '', // ex.: GTM-XXXXXXX (anúncios: GA4, Google Ads, Meta, TikTok), só depois do "Aceitar"
   },
   // Lyo, assistente de IA (projeto em D:\ILYT\Lyo). Com os dois preenchidos, o chat substitui o botão
   // flutuante do WhatsApp. Vazio = volta o botão. Vêm de variáveis de build para trocar teste/produção sem mexer aqui.
