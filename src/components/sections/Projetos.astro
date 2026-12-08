@@ -35,12 +35,19 @@ const grids: { id: string; tab: string; label: string; items: Projeto[] }[] = [
   </div>
 </section>
 
-<dialog class="pmodal" id="pmodal" aria-labelledby="pmTitle">
-  <div class="pm-in">
-    <div class="pm-top"><div><span class="pmeta" id="pmType"></span><h3 id="pmTitle"></h3></div><button class="pm-close" type="button" id="pmClose" aria-label="Fechar">×</button></div>
+<!-- data-lenis-prevent: com o modal aberto, a roda do mouse rola o modal (o Lenis fica parado e prenderia a rolagem) -->
+<dialog class="pmodal" id="pmodal" aria-labelledby="pmTitle" data-lenis-prevent>
+  <!-- o foco abre no próprio modal (e não destacado no primeiro botão); Tab segue para "Ver online" e × -->
+  <div class="pm-in" tabindex="-1" autofocus>
+    <div class="pm-top">
+      <div><span class="pmeta" id="pmType"></span><h3 id="pmTitle"></h3></div>
+      <div class="pm-tools">
+        <a class="btn btn-primary" id="pmLink" href="#" target="_blank" rel="noopener" hidden>Ver online ↗</a>
+        <button class="pm-close" type="button" id="pmClose" aria-label="Fechar">×</button>
+      </div>
+    </div>
     <div class="ph shot" id="pmShot"></div>
     <p class="pm-note" id="pmDesc"></p>
-    <div class="pm-actions" id="pmActions" hidden><a class="btn btn-primary" id="pmLink" href="#" target="_blank" rel="noopener">Ver online ↗</a></div>
   </div>
 </dialog>
 
@@ -73,7 +80,11 @@ const grids: { id: string; tab: string; label: string; items: Projeto[] }[] = [
   .pm-close { flex: none; width: 44px; height: 44px; border-radius: var(--r-md); border: 1px solid var(--line-strong); background: none; color: var(--ink); font: 400 22px/1 var(--font-sans); cursor: pointer; }
   .pm-in .ph { aspect-ratio: 16 / 10; border-radius: var(--r-md); }
   .pm-note { margin: 0; color: var(--ink-muted); }
-  .pm-actions[hidden] { display: none; }
+  .pm-tools { flex: none; display: flex; align-items: center; gap: 10px; }
+  .pm-tools .btn { padding: 0 18px; height: 44px; font-size: 14px; }
+  .pm-tools .btn[hidden] { display: none; }
+  .pmodal { overscroll-behavior: contain; }
+  .pm-in:focus { outline: none; }
 
   @media (max-width: 1000px) {
     .pgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -82,5 +93,11 @@ const grids: { id: string; tab: string; label: string; items: Projeto[] }[] = [
     .pgrid { grid-template-columns: minmax(0, 1fr); }
     .tabs { display: flex; width: 100%; }
     .tabs button { flex: 1; padding: 13px 8px; font-size: 13px; }
+    .pm-in { padding: 20px; }
+    /* no celular não cabe tudo numa linha: título e × em cima, "Ver online" logo abaixo, na largura toda */
+    .pm-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .pm-tools { display: contents; }
+    .pm-close { grid-column: 2; grid-row: 1; }
+    .pm-tools .btn { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
   }
 </style>
