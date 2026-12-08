@@ -15,7 +15,7 @@ Site institucional da ILYT (software sob medida para PMEs, Belo Horizonte/MG). A
 - `src/components/sections/cenas/`: as 4 cenas animadas de "Especialidades".
 - `src/styles/global.css`: tokens do design system, base e peças compartilhadas (botões, eyebrow, sec-head).
 - `src/scripts/`: `main.ts` inicia tudo; `motion.ts` (GSAP + Lenis) carrega só no primeiro gesto.
-- `demos/`: demos do portfólio (Fluxo, Chave, Ritmo, Verbo, Clique, Movimento) e scripts de mockup em `demos/_shots`.
+- `demos/`: demos dos sistemas do portfólio (Fluxo, Chave, Ritmo) e scripts de mockup em `demos/_shots`. Os sites do portfólio são landing pages reais (links em `src/content/projetos.ts`); como elas não abrem dentro de iframe, o mockup usa fotos da página em `demos/_shots/mock-img.html`. Verbo, Clique e Movimento saíram do portfólio.
 - `brand/provisorio/`: logo e favicon em SVG vetorizados da logo original (`brand/logo-ilyt-preto-fundo-branco.jpg`), só a face, sem o relevo. Usados em `Logo.astro`, `public/favicon.svg` e `scripts/og.html`.
 
 ## Regras
@@ -35,6 +35,5 @@ Site institucional da ILYT (software sob medida para PMEs, Belo Horizonte/MG). A
 - O site não tem formulário: contato é só WhatsApp.
 
 ## Pendências antes de publicar
-- Fotos reais dos demos Movimento, Verbo e Clique (`demos/imagens.md`) e refazer os mockups (`demos/_shots`).
 - E-mail contato@ilyt.com.br funcionando; IDs de GTM/Umami; redes sociais; CNPJ.
 - Revisão jurídica da política de privacidade.
