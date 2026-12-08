@@ -25,6 +25,12 @@ export const site = {
     umamiWebsiteId: '',
     gtmId: '', // ex.: GTM-XXXXXXX
   },
+  // Lyo, assistente de IA (projeto em D:\ILYT\Lyo). Com os dois preenchidos, o chat substitui o botão
+  // flutuante do WhatsApp. Vazio = volta o botão. Vêm de variáveis de build para trocar teste/produção sem mexer aqui.
+  lyo: {
+    src: import.meta.env.PUBLIC_LYO_SRC ?? '', // ex.: https://lyo.ilyt.com.br/w/v1/lyo.js
+    key: import.meta.env.PUBLIC_LYO_KEY ?? '', // chave pública (pk_live_… / pk_test_…), não é segredo
+  },
 } as const;
 
 export const whatsappUrl = (message: string = site.whatsappMessage) =>

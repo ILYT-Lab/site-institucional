@@ -1,0 +1,8 @@
+---
+// Lyo, assistente de IA da ILYT, no lugar do botão flutuante do WhatsApp.
+// O carregador (~4 KB) só começa depois do load + tempo ocioso e desenha o mascote em Shadow DOM;
+// o chat é baixado quando a pessoa passa o mouse, foca ou toca nele. Aparece depois da hero, como o botão fazia.
+import { site } from '../../config/site';
+const { src, key } = site.lyo;
+---
+<script is:inline src={src} data-key={key} data-show-after="scroll" data-scroll-selector="#hero" async></script>

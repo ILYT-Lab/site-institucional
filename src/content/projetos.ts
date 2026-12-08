@@ -4,9 +4,9 @@ import type { ImageMetadata } from 'astro';
 import fluxo from '../assets/projetos/fluxo.png';
 import chave from '../assets/projetos/chave.png';
 import ritmo from '../assets/projetos/ritmo.png';
-import verbo from '../assets/projetos/verbo.png';
-import clique from '../assets/projetos/clique.png';
-import movimento from '../assets/projetos/movimento.png';
+import casasReformas from '../assets/projetos/casas-reformas.png';
+import vigaMestra from '../assets/projetos/viga-mestra.png';
+import casaViva from '../assets/projetos/casa-viva.png';
 
 export type Projeto = { nome: string; tipo: string; descricao: string; imagem: ImageMetadata; url?: string };
 
@@ -17,7 +17,7 @@ export const sistemas: Projeto[] = [
 ];
 
 export const sites: Projeto[] = [
-  { nome: 'Verbo', tipo: 'Site institucional', descricao: 'Site para empresa de tradução, com serviços, forma de trabalho e pedido de orçamento com envio de arquivo.', imagem: verbo },
-  { nome: 'Clique', tipo: 'Landing page de lançamento', descricao: 'Página de vendas para curso online, com contagem regressiva, módulos, antes e depois, depoimentos e oferta.', imagem: clique },
-  { nome: 'Movimento', tipo: 'Site com agendamento', descricao: 'Site para clínica de fisioterapia, com agendamento de avaliação direto na página, tratamentos e depoimentos.', imagem: movimento },
+  { nome: 'Casas & Reformas', tipo: 'Landing page de obras', descricao: 'Página para construtora de casas em condomínio: o visitante troca de modelo, vê fachada e planta mobiliada e confere reformas em antes e depois.', imagem: casasReformas, url: 'https://ilyt-modelo-lp-001-casas-e-reformas.vercel.app/' },
+  { nome: 'Viga Mestra', tipo: 'Landing page de engenharia', descricao: 'Página para escritório de engenharia civil, com simulador que monta o resumo do serviço em três perguntas, do projeto estrutural ao laudo.', imagem: vigaMestra, url: 'https://ilyt-modelo-lp-002-engenharia-civil.vercel.app/' },
+  { nome: 'Casa Viva', tipo: 'Landing page de arquitetura', descricao: 'Página para estúdio de arquitetura e interiores, com antes e depois para arrastar, galeria de projetos por tipo e materiais de cada ambiente.', imagem: casaViva, url: 'https://ilyt-modelo-lp-003-arquitetura-residencial.vercel.app/' },
 ];

@@ -33,9 +33,10 @@ export function initProjects() {
       pic.querySelector('img')?.setAttribute('loading', 'eager');
       $('pmShot').replaceChildren(pic);
     }
-    // "Ver online" só aparece quando o projeto tem link
-    $('pmActions').hidden = !d.url;
-    if (d.url) ($('pmLink') as HTMLAnchorElement).href = d.url;
+    // "Ver online" (no topo, ao lado do ×) só aparece quando o projeto tem link
+    const link = $('pmLink') as HTMLAnchorElement;
+    link.hidden = !d.url;
+    if (d.url) link.href = d.url;
     modal.showModal();
     getLenis()?.stop();
   }));
