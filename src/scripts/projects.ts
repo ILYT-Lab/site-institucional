@@ -1,5 +1,6 @@
 // Projetos: abas (setas do teclado trocam de aba) e um modal por card.
 import { getLenis } from './nav';
+import { track } from './tracking';
 
 export function initProjects() {
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs [role="tab"]')];
@@ -10,7 +11,7 @@ export function initProjects() {
     document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
   });
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
+    t.addEventListener('click', () => { select(t); track('aba_projetos', { aba: t.textContent?.trim() }); });
     t.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
@@ -39,7 +40,9 @@ export function initProjects() {
     if (d.url) link.href = d.url;
     modal.showModal();
     getLenis()?.stop();
+    track('abriu_projeto', { nome: d.title });
   }));
+  $('pmLink').addEventListener('click', () => track('ver_online', { nome: $('pmTitle').textContent ?? '' }));
   $('pmClose').addEventListener('click', () => modal.close());
   modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
   modal.addEventListener('close', () => getLenis()?.start());

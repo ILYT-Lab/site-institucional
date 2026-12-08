@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../config/site';
 
 // Rascunho adaptado ao site atual. Revisar com um advogado antes de publicar e atualizar quando sair o CNPJ.
-const updated = 'novembro de 2026';
+const updated = 'dezembro de 2026';
 const controller = site.cnpj ? `${site.name}, CNPJ ${site.cnpj}` : `${site.name}, sob responsabilidade de ${site.legalResponsible}`;
 ---
 <Base title="Política de privacidade | ILYT" description="Como a ILYT coleta, usa e protege os dados de quem visita o site, de acordo com a LGPD.">
@@ -26,6 +26,7 @@ const controller = site.cnpj ? `${site.name}, CNPJ ${site.cnpj}` : `${site.name}
         <tbody>
           <tr><td>Responder o seu contato e preparar uma proposta</td><td>Dados da conversa</td><td>Procedimentos preliminares a contrato (art. 7º, V)</td></tr>
           <tr><td>Entender como o site é usado e melhorá-lo, sem cookies</td><td>Dados de navegação, sem identificar você</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+          <tr><td>Ver como as páginas são usadas (mapa de cliques e gravação da navegação, sem o que você digita), somente se você aceitar os cookies</td><td>Cliques, rolagem e movimentos na página, tipo de dispositivo</td><td>Consentimento (art. 7º, I)</td></tr>
           <tr><td>Medir o resultado de anúncios</td><td>Dados de navegação e origem da visita</td><td>Consentimento (art. 7º, I)</td></tr>
           <tr><td>Cumprir obrigações legais</td><td>Dados necessários em cada caso</td><td>Obrigação legal (art. 7º, II)</td></tr>
         </tbody>
@@ -38,6 +39,7 @@ const controller = site.cnpj ? `${site.name}, CNPJ ${site.cnpj}` : `${site.name}
     <ul>
       <li><b>Hospedagem do site:</b> servidor próprio, contratado na Hostinger.</li>
       <li><b>Estatísticas de uso:</b> Umami, instalado no nosso próprio servidor, sem cookies e sem identificar você.</li>
+      <li><b>Mapa de cliques e gravação da navegação:</b> Microsoft Clarity, somente se você aceitar os cookies. O que você digita no site não é gravado.</li>
       <li><b>Anúncios:</b> Google (Google Ads e Google Analytics), Meta (Facebook e Instagram) e TikTok, somente se você aceitar os cookies.</li>
       <li><b>Atendimento:</b> WhatsApp (Meta) e o nosso provedor de e-mail.</li>
       <li><b>Autoridades:</b> quando exigido por lei ou ordem judicial.</li>
@@ -52,7 +54,7 @@ const controller = site.cnpj ? `${site.name}, CNPJ ${site.cnpj}` : `${site.name}
     </ul>
 
     <h2>5. Cookies</h2>
-    <p>Cookies são pequenos arquivos salvos no seu navegador. As estatísticas do site funcionam sem cookies. Os cookies de anúncios (Google, Meta e TikTok) só são usados se você aceitar no aviso que aparece na primeira visita. Você pode mudar essa escolha a qualquer momento pelo link "Preferências de cookies", no rodapé.</p>
+    <p>Cookies são pequenos arquivos salvos no seu navegador. As estatísticas do site funcionam sem cookies. Os cookies do mapa de cliques e da gravação da navegação (Microsoft Clarity) e os de anúncios (Google, Meta e TikTok) só são usados se você aceitar no aviso que aparece na primeira visita. Você pode mudar essa escolha a qualquer momento pelo link "Preferências de cookies", no rodapé.</p>
 
     <h2>6. Seus direitos</h2>
     <p>Pela LGPD, você pode a qualquer momento:</p>

@@ -1,21 +1,24 @@
 ---
-// Medição. Umami (sem cookies) roda sempre que estiver configurado.
-// Google Tag Manager (GA4, Google Ads, Meta, TikTok…) só carrega depois que o visitante aceita os cookies (LGPD).
+// Medição. Umami (sem cookies) roda sempre que estiver configurado; data-domains: só conta visitas no endereço
+// oficial (testes em localhost não entram nos números).
+// Microsoft Clarity (mapa de calor e gravações) e Google Tag Manager (GA4, Google Ads, Meta, TikTok…)
+// só carregam depois que o visitante aceita os cookies (LGPD).
 import { site } from '../../config/site';
-const { umamiSrc, umamiWebsiteId, gtmId } = site.analytics;
+const { umamiSrc, umamiWebsiteId, gtmId, clarityId } = site.analytics;
+const consentOn = Boolean(gtmId || clarityId);
 ---
-{umamiSrc && umamiWebsiteId && <script is:inline defer src={umamiSrc} data-website-id={umamiWebsiteId}></script>}
+{umamiSrc && umamiWebsiteId && <script is:inline defer src={umamiSrc} data-website-id={umamiWebsiteId} data-domains={new URL(site.url).hostname}></script>}
 
-{gtmId && (
+{consentOn && (
   <>
     <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
-      <p>Usamos cookies para medir os anúncios e melhorar o site. Você pode aceitar ou recusar. <a href="/politica-de-privacidade">Saiba mais</a>.</p>
+      <p>Com a sua permissão, usamos cookies para ver como o site é usado (mapa de cliques e gravação da navegação, sem o que você digita){gtmId ? ' e medir anúncios' : ''}. Você pode aceitar ou recusar. <a href="/politica-de-privacidade">Saiba mais</a>.</p>
       <div class="consent-btns">
         <button type="button" class="btn btn-ghost" data-consent="denied">Recusar</button>
         <button type="button" class="btn btn-primary" data-consent="granted">Aceitar</button>
       </div>
     </div>
-    <script is:inline define:vars={{ gtmId }}>
+    <script is:inline define:vars={{ gtmId, clarityId }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
@@ -25,9 +28,17 @@ const { umamiSrc, umamiWebsiteId, gtmId } = site.analytics;
         if (loaded) return; loaded = true;
         var v = 'granted';
         gtag('consent', 'update', { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v });
-        dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-        var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
-        document.head.appendChild(s);
+        if (gtmId) {
+          dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+          document.head.appendChild(s);
+        }
+        if (clarityId) {
+          // código oficial do Clarity, carregado só aqui (depois do aceite)
+          window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+          var c = document.createElement('script'); c.async = true; c.src = 'https://www.clarity.ms/tag/' + clarityId;
+          document.head.appendChild(c);
+        }
       }
       function choose(v) {
         try { localStorage.setItem(KEY, v); } catch (e) {}
