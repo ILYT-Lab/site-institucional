@@ -17,7 +17,7 @@ export const sistemas: Projeto[] = [
 ];
 
 export const sites: Projeto[] = [
-  { nome: 'Casas & Reformas', tipo: 'Landing page de obras', descricao: 'Página para construtora de casas em condomínio: o visitante troca de modelo, vê fachada e planta mobiliada e confere reformas em antes e depois.', imagem: casasReformas, url: 'https://ilyt-modelo-lp-001-casas-e-reformas.vercel.app/' },
-  { nome: 'Viga Mestra', tipo: 'Landing page de engenharia', descricao: 'Página para escritório de engenharia civil, com simulador que monta o resumo do serviço em três perguntas, do projeto estrutural ao laudo.', imagem: vigaMestra, url: 'https://ilyt-modelo-lp-002-engenharia-civil.vercel.app/' },
-  { nome: 'Casa Viva', tipo: 'Landing page de arquitetura', descricao: 'Página para estúdio de arquitetura e interiores, com antes e depois para arrastar, galeria de projetos por tipo e materiais de cada ambiente.', imagem: casaViva, url: 'https://ilyt-modelo-lp-003-arquitetura-residencial.vercel.app/' },
+  { nome: 'Casas & Reformas', tipo: 'Landing page de obras', descricao: 'Página para construtora de casas em condomínio: o visitante troca de modelo, vê fachada e planta mobiliada e confere reformas em antes e depois.', imagem: casasReformas, url: 'https://lp.ilyt.com.br/portfolio/casas-e-reformas/' },
+  { nome: 'Viga Mestra', tipo: 'Landing page de engenharia', descricao: 'Página para escritório de engenharia civil, com simulador que monta o resumo do serviço em três perguntas, do projeto estrutural ao laudo.', imagem: vigaMestra, url: 'https://lp.ilyt.com.br/portfolio/engenharia-civil/' },
+  { nome: 'Casa Viva', tipo: 'Landing page de arquitetura', descricao: 'Página para estúdio de arquitetura e interiores, com antes e depois para arrastar, galeria de projetos por tipo e materiais de cada ambiente.', imagem: casaViva, url: 'https://lp.ilyt.com.br/portfolio/arquitetura-residencial/' },
 ];
