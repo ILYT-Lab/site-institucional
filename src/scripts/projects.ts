@@ -19,6 +19,8 @@ export function initProjects() {
     });
   });
 
+  document.getElementById('projAll')?.addEventListener('click', () => track('ver_portfolio'));
+
   const modal = document.getElementById('pmodal') as HTMLDialogElement | null;
   if (!modal) return;
   const $ = (id: string) => document.getElementById(id)!;

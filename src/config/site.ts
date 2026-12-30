@@ -3,6 +3,7 @@
 export const site = {
   name: 'ILYT',
   url: 'https://ilyt.com.br',
+  portfolio: '/portfolio',
   tagline: 'Tecnologia sob medida para o seu negócio.',
   city: 'Belo Horizonte',
   region: 'MG',

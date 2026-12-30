@@ -1,6 +1,7 @@
 ---
 // Duas abas (sistemas / sites); cada card abre um modal com a imagem grande. Script: src/scripts/projects.ts
 import { Picture } from 'astro:assets';
+import { site } from '../../config/site';
 import { sistemas, sites, type Projeto } from '../../content/projetos';
 
 const grids: { id: string; tab: string; label: string; items: Projeto[] }[] = [
@@ -32,6 +33,8 @@ const grids: { id: string; tab: string; label: string; items: Projeto[] }[] = [
         ))}
       </div>
     ))}
+    <!-- o portfólio é outra aplicação, no mesmo domínio (repositório ilyt-portfolio) -->
+    <div class="ctas proj-all"><a class="btn btn-ghost" id="projAll" href={site.portfolio}>Ver portfólio completo <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
@@ -59,6 +62,7 @@ const grids: { id: string; tab: string; label: string; items: Projeto[] }[] = [
   .tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
   .pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
   .pgrid[hidden] { display: none; }
+  .proj-all { justify-content: center; margin-top: 56px; }
   .pcard { position: relative; display: flex; flex-direction: column; gap: 14px; cursor: pointer; }
   /* o botão do título cobre o card inteiro: um clique em qualquer parte abre o modal */
   .pcard-btn { all: unset; cursor: pointer; }
