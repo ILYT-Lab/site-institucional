@@ -24,6 +24,7 @@ Site institucional da ILYT (software sob medida para PMEs, Belo Horizonte/MG). A
 - A animação de entrada da hero é CSS; não trocar por GSAP (atrasaria o LCP).
 - Validar visual na versão de produção (`npm run build` ou Docker), não só no `npm run dev`: o dev não compacta o CSS. Os navegadores atendidos ficam em `vite.build.cssTarget` (`astro.config.mjs`); sem isso o compactador apaga prefixos como `-webkit-backdrop-filter`.
 - Imagens: sempre via `astro:assets` (`<Image>`, `<Picture>` ou `ArtPicture`), nunca `<img>` solto com arquivo original.
+- Indexação: só as páginas que fazem sentido no Google. Páginas legais, de erro e de confirmação usam `noindex` no `Base` e saem do sitemap (`filter` em `astro.config.mjs`).
 - Um H1 por página. Seções com H2; itens com H3.
 - Todo botão "Pedir diagnóstico" usa `WhatsAppButton` com `from` (vira o evento `clique_whatsapp` com `cta_local`).
 - Medição: Umami sem cookies; GTM só carrega após "Aceitar" no aviso de cookies (aparece sozinho quando `gtmId` é preenchido).
